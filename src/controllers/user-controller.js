@@ -10,8 +10,8 @@ const welcomeMsgEmailTemplate = require('../utils/welcome-message-email');
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'sanscocwrkspc@gmail.com',
-    pass: 'vdcxnxldhvwvxjkc',
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS,
   },
 });
 
@@ -85,7 +85,7 @@ const createUser = async (req, res) => {
     if (user) {
       let welcomeMsg = welcomeMsgEmailTemplate(name, email, password);
       const mailOptions = {
-        from: 'Sans Co Cafe <sanscocwrkspc@gmail.com>',
+        from: `Sans Co Cafe <${process.env.MAIL_USER}>`,
         to: user.email,
         subject: 'Welcome to Sans Co Cafe - Your Account Information',
         html: welcomeMsg,

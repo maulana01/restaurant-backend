@@ -1,44 +1,31 @@
-<!-- @format -->
+# Restaurant Backend (Sans Co Cafe)
 
-<p align="center">
-  <a href="http://maulanaimammalik.me/" target="blank"><img src="https://cdn.buttercms.com/2q5r816LTo2uE9j7Ntic" width="200" alt="ExpressJS Logo" /></a>
-</p>
+REST API for a cafe ordering system, built in 2023. Orders are placed per table, the cashier takes payment, and the kitchen sees the order queue in real time.
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+It serves two frontends:
+- [Admin dashboard](https://github.com/maulana01/admin.sansco) (Remix + TypeScript) for the owner and cashier
+- [Kitchen app](https://github.com/maulana01/restaurant-frontend-chef-skripsi) (React Native) for kitchen staff
 
-  <p align="center">Express is a <a href="http://nodejs.org" target="_blank">Node.js</a>  web application framework that provides broad features for building web and mobile applications.</p>
-    <p align="center">
+## Features
+- Order flow with statuses: new, paid, processed, finished, cancelled, closed per table
+- Real-time updates to the dashboard and kitchen over Socket.IO
+- Online payment through Tripay and Doku, with signature-verified payment notifications
+- Menu and category management with image upload to Cloudinary
+- User accounts with argon2 password hashing, JWT login, and password reset by email (Nodemailer)
 
-## Description
+## Stack
+Node.js · Express · Sequelize · PostgreSQL · Socket.IO · Cloudinary · Nodemailer · Tripay · Doku
 
-REST API Boilerplate using ExpressJS and Sequelize for the ORM.
-
-## Installation
-
-```bash
-$ npm install
-```
-
-## Running the app
+## Running it
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
+npm install
+cp .env.example .env   # then fill in your own values
+npx sequelize-cli db:migrate
+npm run start:dev
 ```
 
-### Deploy it in 7 seconds:
-
-[![Deploy to Cyclic](https://deploy.cyclic.app/button.svg)](https://deploy.cyclic.app/)
-
-## Stay in touch
-
-- LinkedIn - [Maulana Imam Malik](https://www.linkedin.com/in/maulanaimammalik/)
-- Website - [http://maulanaimammalik.me/](http://maulanaimammalik.me/)
+The API runs on `http://localhost:4000/api/v1` by default.
 
 ## License
 

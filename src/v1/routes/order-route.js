@@ -4,7 +4,6 @@ const express = require('express');
 const router = express.Router();
 
 const orderController = require('../../controllers/order-controller');
-const tripay = require('../../controllers/tripay');
 const { body, param } = require('express-validator');
 
 // router.get('/new-order/:table_number', orderController.getNewOrder);
@@ -24,7 +23,6 @@ router.post('/', orderController.initNewOrder);
 router.post('/payment/notification', orderController.paymentNotification);
 router.delete('/:order_code', orderController.deleteOrder);
 
-// router.post('/tripay', tripay.transactionCreate);
 router.post('/payment-tripay/notification', orderController.tripayPaymentNotification);
 
 module.exports = router;

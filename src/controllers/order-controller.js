@@ -14,13 +14,9 @@ const axios = require('axios'); // using Axios library
 const moment = require('moment/moment');
 
 /*==================== TRIPAY CONFIG ====================*/
-// const apiKey = 'DEV-1E32qQGO7FmceagRMhecjo9zGhttmV0tOLbLC8fY';
-// const privateKey = 'OjOvo-66Swz-ID3yv-ppcMr-vbFdO';
-const apiKey = '6n1sye6oNYCjjed4tqATuMjtGTHblGKzp01AbhA0';
-const privateKey = 'BYY97-6KXJL-1BbUT-Cdz5w-ir0X5';
-
-// const merchant_code = 'T22987';
-const merchant_code = 'T23528';
+const apiKey = process.env.TRIPAY_API_KEY;
+const privateKey = process.env.TRIPAY_PRIVATE_KEY;
+const merchant_code = process.env.TRIPAY_MERCHANT_CODE;
 
 const expiry = parseInt(Math.floor(new Date() / 1000) + 24 * 60 * 60); // 24 jam
 /*==================== TRIPAY CONFIG ====================*/
@@ -457,7 +453,7 @@ const paymentNotification = async (req, res) => {
       getHeaders['request-timestamp'],
       notificationPath,
       digest,
-      'SK-UUxKZAxwFqbg0CozrPkY'
+      process.env.DOKU_SECRET_KEY
     );
 
     // console.log('ini headers signature', getHeaders.signature);

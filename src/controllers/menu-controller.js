@@ -4,9 +4,9 @@ const { validationResult } = require('express-validator');
 const { extname } = require('path');
 const cloudinary = require('cloudinary').v2;
 cloudinary.config({
-  cloud_name: 'dcdu2v41u',
-  api_key: '189369424679696',
-  api_secret: 'xO_NsHIMoLR3yqPLraq0I0yKbC0',
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
 const getListFilter = (filter) => {

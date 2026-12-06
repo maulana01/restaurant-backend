@@ -10,8 +10,8 @@ const forgotPasswordEmailTemplate = require('../utils/forgot-password-email');
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'sanscocwrkspc@gmail.com',
-    pass: 'vdcxnxldhvwvxjkc',
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS,
   },
 });
 
@@ -46,7 +46,7 @@ const login = async (req, res) => {
         name: user.name,
         role: user.role,
       },
-      process.env.JWT_SECRET || 'rahasia',
+      process.env.JWT_SECRET,
       {
         expiresIn: '20h',
       }
@@ -87,7 +87,7 @@ const forgotPassword = async (req, res) => {
 
     let forgotPassword = forgotPasswordEmailTemplate(user.name, email, resetPasswordToken);
     const mailOptions = {
-      from: 'Sans Co Cafe <sanscocwrkspc@gmail.com>',
+      from: `Sans Co Cafe <${process.env.MAIL_USER}>`,
       to: email,
       subject: 'Lupa Password?',
       html: forgotPassword,
