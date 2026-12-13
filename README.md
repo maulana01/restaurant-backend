@@ -9,12 +9,12 @@ It serves two frontends:
 ## Features
 - Order flow with statuses: new, paid, processed, finished, cancelled, closed per table
 - Real-time updates to the dashboard and kitchen over Socket.IO
-- Online payment through Tripay and Doku, with signature-verified payment notifications
+- Online payment through Tripay, with signature-verified payment notifications
 - Menu and category management with image upload to Cloudinary
 - User accounts with argon2 password hashing, JWT login, and password reset by email (Nodemailer)
 
 ## Stack
-Node.js · Express · Sequelize · PostgreSQL · Socket.IO · Cloudinary · Nodemailer · Tripay · Doku
+Node.js · Express · Sequelize · PostgreSQL · Socket.IO · Cloudinary · Nodemailer · Tripay
 
 ## Running it
 
